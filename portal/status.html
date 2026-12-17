@@ -1,0 +1,38 @@
+<!-- Session status. This is the page a logged-in customer lands on to see what
+     is left and to log out. Reachable at http://portal.wifi/status -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your session</title>
+  <link rel="stylesheet" href="/style.css">
+  $(if refresh-timeout)
+  <meta http-equiv="refresh" content="$(refresh-timeout-secs); url=$(link-status)">
+  $(endif)
+</head>
+<body>
+<div class="card">
+  <div class="state"><span class="dot"></span>Online</div>
+  <h1 class="brand">Your session</h1>
+  <p class="sub">Code <strong>$(username)</strong></p>
+
+  <div class="rows">
+    <div class="row"><span class="k">Connected for</span><span class="v">$(uptime)</span></div>
+    $(if session-time-left)
+    <div class="row"><span class="k">Time left</span><span class="v">$(session-time-left)</span></div>
+    $(endif)
+    <div class="row"><span class="k">Downloaded</span><span class="v">$(bytes-out-nice)</span></div>
+    <div class="row"><span class="k">Uploaded</span><span class="v">$(bytes-in-nice)</span></div>
+    <div class="row"><span class="k">Device</span><span class="v">$(mac)</span></div>
+  </div>
+
+  <a class="btn secondary" href="$(link-logout)">Log out</a>
+
+  <p class="foot">
+    Logging out stops the clock on your code &mdash; whatever time and data are
+    left stay on it for next time.<br>
+    <a href="$(link-orig)">Back to browsing</a>
+  </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Generated voucher batches contain live, sellable codes. Treat as cash.
+vouchers/
+
+# RouterOS exports may contain the admin password hash and full config.
+*.backup
+config-backup*
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+.venv/
+venv/
+*.db
+CLAUDE.md
+AGENTS.md
+.claude/

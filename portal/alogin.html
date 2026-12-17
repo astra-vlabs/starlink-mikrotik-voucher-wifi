@@ -1,0 +1,25 @@
+<!-- Shown for a moment after a successful login, then forwards the customer to
+     wherever they were originally headed. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connected</title>
+  <link rel="stylesheet" href="/style.css">
+  <meta http-equiv="refresh" content="3; url=$(link-redirect)">
+</head>
+<body>
+<div class="card">
+  <div class="state"><span class="dot"></span>You're online</div>
+  <h1 class="brand">Connected</h1>
+  <p class="sub">
+    Code <strong>$(username)</strong> is now active. Taking you to
+    the page you asked for&hellip;
+  </p>
+  <p class="foot">
+    Keep this address to check your remaining time or to log out:<br>
+    <a href="$(link-status)">$(link-status)</a>
+  </p>
+</div>
+</body>
+</html>

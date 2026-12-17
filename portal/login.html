@@ -1,0 +1,67 @@
+<!-- RouterOS hotspot login page.
+     $(...) placeholders are substituted by the router; they are not template
+     syntax from any framework. Do not "clean them up".
+     CHANGE: the name in <h1 class="brand"> once a brand is chosen. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi Access</title>
+  <link rel="stylesheet" href="/style.css">
+  $(if refresh-timeout)
+  <meta http-equiv="refresh" content="$(refresh-timeout-secs); url=$(link-redirect)">
+  $(endif)
+</head>
+<body>
+
+<!-- Hidden form that actually submits. The visible form never posts the code in
+     the clear when CHAP is available: doLogin() hashes it first. -->
+<form name="sendin" action="$(link-login-only)" method="post">
+  <input type="hidden" name="username">
+  <input type="hidden" name="password">
+  <input type="hidden" name="dst" value="$(link-orig)">
+  <input type="hidden" name="popup" value="true">
+</form>
+
+<script src="/md5.js"></script>
+<script>
+function doLogin() {
+  document.sendin.username.value = document.login.username.value.trim().toUpperCase();
+  document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+  document.sendin.submit();
+  return false;
+}
+</script>
+
+<div class="card">
+  <h1 class="brand">Guest Wi-Fi</h1>
+  <p class="sub">Enter your access code to get online.</p>
+
+  $(if error)
+  <p class="alert">$(error)</p>
+  $(endif)
+
+  <form name="login" action="$(link-login-only)" method="post"
+        $(if chap-id) onSubmit="return doLogin()" $(endif)>
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+    <!-- Vouchers are code-only: the code is the username, the password is empty. -->
+    <input type="hidden" name="password" value="">
+
+    <label for="code">Access code</label>
+    <input type="text" id="code" name="username" value="$(username)"
+           placeholder="XXXX-XXXX-XXXX"
+           autocomplete="off" autocapitalize="characters"
+           autocorrect="off" spellcheck="false" required>
+
+    <button type="submit">Connect</button>
+  </form>
+
+  <p class="foot">
+    No code yet? Ask at the counter.<br>
+    <!-- Phase 2: this becomes the Paynow "Buy access" link. -->
+  </p>
+</div>
+
+</body>
+</html>

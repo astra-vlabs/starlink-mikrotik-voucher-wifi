@@ -1,0 +1,28 @@
+<!-- Shown after the customer logs out. Internet access is already gone at this
+     point: RouterOS drops the session before rendering this page. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logged out</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="card">
+  <h1 class="brand">Logged out</h1>
+  <p class="sub">Code <strong>$(username)</strong> is no longer connected.</p>
+
+  <div class="rows">
+    <div class="row"><span class="k">Session length</span><span class="v">$(uptime)</span></div>
+    <div class="row"><span class="k">Downloaded</span><span class="v">$(bytes-out-nice)</span></div>
+    <div class="row"><span class="k">Uploaded</span><span class="v">$(bytes-in-nice)</span></div>
+  </div>
+
+  <a class="btn" href="$(link-login)">Log back in</a>
+
+  <p class="foot">
+    Unused time and data are still on your code until they run out.
+  </p>
+</div>
+</body>
+</html>
